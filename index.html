@@ -79,12 +79,29 @@
     button:hover { transform: translateY(-2px); background: #b4313f; box-shadow: 0 7px 22px rgba(0,0,0,.2); }
     button.secondary { background: rgba(255,255,255,.08); }
     .hint { margin: 18px 0 0; color: rgba(255,248,233,.65); font: 11px Arial, sans-serif; }
+    .note-section { margin-top: 26px; }
+    .note-panel {
+      margin: 18px auto 0;
+      padding: 14px;
+      max-width: 620px;
+      border: 1px solid rgba(245,213,138,.55);
+      border-radius: 18px;
+      background: rgba(5,20,14,.42);
+    }
+    .note-title { color: var(--gold); font-size: 21px; margin: 4px 0 8px; }
+    .note-copy { color: rgba(255,248,233,.82); font-size: 14px; line-height: 1.6; }
+    .form-frame {
+      display: block;
+      width: 100%;
+      height: 650px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 14px;
+    }
     .hidden { display: none; }
     .reveal { animation: reveal .9s ease both; }
     @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    .ornament { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px rgba(245,213,138,.6); }
-    .ornament.one { top: 24px; left: 24px; }
-    .ornament.two { top: 24px; right: 24px; background: var(--gold); }
     footer { position: relative; z-index: 2; margin-top: 18px; color: rgba(255,248,233,.48); font: 10px Arial,sans-serif; letter-spacing: .12em; text-align: center; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
@@ -94,7 +111,6 @@
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <main class="card">
-    <span class="ornament one"></span><span class="ornament two"></span>
     <div class="topline">A little holiday magic for you</div>
     <h1>Merry Christmas</h1>
     <div class="year">✦ &nbsp; 2026 &nbsp; ✦</div>
@@ -142,6 +158,26 @@
       <div class="actions">
         <button id="musicBtn" class="secondary" aria-pressed="false">♫ Play Christmas music</button>
         <button id="againBtn" class="secondary">Replay greeting</button>
+      </div>
+    </section>
+
+    <section id="noteSection" class="note-section hidden">
+      <div class="actions">
+        <button id="noteBtn" class="secondary" type="button">💌 Send Frank a Christmas Note</button>
+      </div>
+      <div id="notePanel" class="note-panel hidden">
+        <div class="note-title">A Little Christmas Note for Frank 💌</div>
+        <p class="note-copy">
+          Christmas is even more special when shared with others.
+          Leave Frank a little message to make his Christmas brighter!
+        </p>
+        <iframe
+          class="form-frame"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdkTgRULZMsST1dYkb9p6MbE8TRzyCxg9YBNi1cyXfJvEs5sA/viewform?embedded=true"
+          title="Send Frank a Christmas message"
+          loading="lazy">
+          Loading…
+        </iframe>
       </div>
     </section>
   </main>
@@ -218,6 +254,19 @@
       musicPlaying = false;
       musicBtn.textContent = '♫ Play Christmas music';
       musicBtn.setAttribute('aria-pressed', 'false');
+    });
+
+    // Show the Christmas note invitation after the greeting is opened.
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('noteSection').classList.remove('hidden');
+    });
+
+    document.getElementById('noteBtn').addEventListener('click', () => {
+      const panel = document.getElementById('notePanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     document.addEventListener('visibilitychange', () => {
