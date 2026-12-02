@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b20">
+  <title>Merry Christmas 2026!</title>
+  <style>
+    :root {
+      --green: #102b20;
+      --deep-green: #091b15;
+      --red: #9e2632;
+      --gold: #f5d58a;
+      --cream: #fff8e9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(35,92,59,.65), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(117,28,39,.34), transparent 50%),
+        linear-gradient(145deg, var(--deep-green), var(--green) 55%, #071710);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .flake {
+      position: absolute; top: -15px; color: #fff; opacity: .8;
+      text-shadow: 0 0 8px rgba(255,255,255,.8);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); }
+    }
+    .card {
+      width: min(100%, 760px);
+      position: relative; z-index: 2;
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      border: 1px solid rgba(245,213,138,.65);
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(0,0,0,.18));
+      box-shadow: 0 25px 80px rgba(0,0,0,.4), inset 0 0 35px rgba(245,213,138,.05);
+      backdrop-filter: blur(7px);
+    }
+    .topline {
+      color: var(--gold); letter-spacing: .28em; text-transform: uppercase;
+      font: 600 11px/1.5 Arial, sans-serif;
+    }
+    h1 {
+      margin: 12px 0 4px; color: var(--gold);
+      font-size: clamp(36px, 8vw, 66px); line-height: 1.04;
+      text-shadow: 0 3px 22px rgba(245,213,138,.25);
+    }
+    .year { color: #f7e8c5; letter-spacing: .45em; font: 13px Arial, sans-serif; }
+    .tree-wrap { width: min(280px, 72vw); margin: 14px auto 4px; position: relative; }
+    .tree { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 18px rgba(0,0,0,.25)); }
+    .light { animation: twinkle 1.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .light:nth-of-type(2n) { animation-delay: .5s; }
+    .light:nth-of-type(3n) { animation-delay: 1s; }
+    @keyframes twinkle { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.25); } }
+    .greeting {
+      max-width: 560px; margin: 22px auto 0; color: #fff8e9;
+      font-size: clamp(17px, 3.2vw, 22px); line-height: 1.65;
+    }
+    .signature { color: var(--gold); margin-top: 14px; font-style: italic; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    button {
+      border: 1px solid var(--gold); border-radius: 999px; padding: 12px 20px;
+      color: var(--cream); background: rgba(158,38,50,.9);
+      font: 600 13px Arial, sans-serif; letter-spacing: .04em; cursor: pointer;
+      transition: transform .2s, background .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); background: #b4313f; box-shadow: 0 7px 22px rgba(0,0,0,.2); }
+    button.secondary { background: rgba(255,255,255,.08); }
+    .hint { margin: 18px 0 0; color: rgba(255,248,233,.65); font: 11px Arial, sans-serif; }
+    .hidden { display: none; }
+    .reveal { animation: reveal .9s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .ornament { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px rgba(245,213,138,.6); }
+    .ornament.one { top: 24px; left: 24px; }
+    .ornament.two { top: 24px; right: 24px; background: var(--gold); }
+    footer { position: relative; z-index: 2; margin-top: 18px; color: rgba(255,248,233,.48); font: 10px Arial,sans-serif; letter-spacing: .12em; text-align: center; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <main class="card">
+    <span class="ornament one"></span><span class="ornament two"></span>
+    <div class="topline">A little holiday magic for you</div>
+    <h1>Merry Christmas</h1>
+    <div class="year">✦ &nbsp; 2026 &nbsp; ✦</div>
+
+    <div class="tree-wrap" aria-label="Decorated Christmas tree">
+      <svg class="tree" viewBox="0 0 260 300" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="pine" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#347b4d"/><stop offset="1" stop-color="#0b3926"/>
+          </linearGradient>
+          <radialGradient id="star"><stop offset="0" stop-color="#fff7c8"/><stop offset="1" stop-color="#e9b84e"/></radialGradient>
+        </defs>
+        <path d="M130 18 L137 34 L154 35 L141 46 L145 63 L130 54 L115 63 L119 46 L106 35 L123 34Z" fill="url(#star)" stroke="#ffe7a3" stroke-width="1.5"/>
+        <path d="M130 58 L75 135 L99 130 L55 194 L94 185 L37 250 L223 250 L166 185 L205 194 L161 130 L185 135Z" fill="url(#pine)" stroke="#8ab58c" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M118 250 H142 V280 H118Z" fill="#80512e"/>
+        <path d="M76 139 Q130 166 184 139 M57 198 Q130 225 203 198 M42 246 Q130 270 218 246" fill="none" stroke="#d9b66d" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+        <g fill="#f8d77d">
+          <circle class="light" cx="130" cy="82" r="4"/><circle class="light" cx="105" cy="125" r="4"/>
+          <circle class="light" cx="153" cy="137" r="4"/><circle class="light" cx="82" cy="185" r="4"/>
+          <circle class="light" cx="176" cy="190" r="4"/><circle class="light" cx="125" cy="216" r="4"/>
+          <circle class="light" cx="96" cy="237" r="4"/><circle class="light" cx="158" cy="245" r="4"/>
+        </g>
+        <g fill="#b83240" stroke="#f6d88e" stroke-width="1">
+          <circle cx="145" cy="105" r="7"/><circle cx="119" cy="158" r="7"/>
+          <circle cx="169" cy="218" r="7"/><circle cx="75" cy="221" r="7"/>
+        </g>
+        <g fill="#e7c36d">
+          <circle cx="94" cy="153" r="3"/><circle cx="185" cy="160" r="3"/>
+          <circle cx="136" cy="184" r="3"/><circle cx="111" cy="202" r="3"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="intro">
+      <p class="greeting">A little Christmas surprise is waiting for you.</p>
+      <div class="actions">
+        <button id="openBtn">Open Your Christmas Greeting ✨</button>
+      </div>
+      <p class="hint">Turn up your volume for a little festive tune.</p>
+    </section>
+
+    <section id="message" class="hidden">
+      <p class="greeting">Merry Christmas 2026!<br>Wishing you love, joy, and happiness. May this Christmas bring warmth and beautiful moments to your life.</p>
+      <p class="signature">With warm wishes this Christmas ♡</p>
+      <div class="actions">
+        <button id="musicBtn" class="secondary" aria-pressed="false">♫ Play Christmas music</button>
+        <button id="againBtn" class="secondary">Replay greeting</button>
+      </div>
+    </section>
+  </main>
+  <footer>MADE WITH CHRISTMAS CHEER · 2026</footer>
+
+  <script>
+    // Falling snow: lightweight decorative flakes.
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.textContent = Math.random() > .5 ? '❄' : '·';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (8 + Math.random() * 13) + 'px';
+      flake.style.opacity = (.25 + Math.random() * .65).toFixed(2);
+      flake.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+      flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+      flake.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(flake);
+    }
+
+    // Original short festive melody synthesized in-browser (no external audio file).
+    let audioContext = null, melodyTimer = null, noteIndex = 0;
+    let musicPlaying = false;
+    const notes = [
+      [523.25, .28], [659.25, .28], [783.99, .42], [659.25, .28],
+      [698.46, .28], [783.99, .42], [880.00, .28], [783.99, .28],
+      [659.25, .42], [587.33, .28], [523.25, .55], [392.00, .55]
+    ];
+    function playNote(freq, duration) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain); gain.connect(audioContext.destination);
+      osc.start(now); osc.stop(now + duration + 0.03);
+    }
+    async function startMusic() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        alert('Audio is not supported in this browser. You can still enjoy the greeting!');
+        return;
+      }
+      audioContext = audioContext || new AudioCtx();
+      await audioContext.resume();
+      musicPlaying = true;
+      document.getElementById('musicBtn').textContent = '♫ Pause music';
+      document.getElementById('musicBtn').setAttribute('aria-pressed', 'true');
+      playNext();
+      melodyTimer = setInterval(playNext, 420);
+    }
+    function playNext() {
+      if (!musicPlaying) return;
+      const [freq, duration] = notes[noteIndex % notes.length];
+      playNote(freq, duration);
+      noteIndex++;
+    }
+    function stopMusic() {
+      musicPlaying = false;
+      if (melodyTimer) clearInterval(melodyTimer);
+      melodyTimer = null;
+      document.getElementById('musicBtn').textContent = '♫ Play Christmas music';
+      document.getElementById('musicBtn').setAttribute('aria-pressed', 'false');
+    }
+    document.getElementById('openBtn').addEventListener('click', () => {
+      document.getElementById('intro').classList.add('hidden');
+      const message = document.getElementById('message');
+      message.classList.remove('hidden');
+      message.classList.add('reveal');
+      // Browsers require a user gesture before audio can start.
+      startMusic().catch(() => {});
+    });
+    document.getElementById('musicBtn').addEventListener('click', () => {
+      musicPlaying ? stopMusic() : startMusic().catch(() => {});
+    });
+    document.getElementById('againBtn').addEventListener('click', () => {
+      stopMusic();
+      document.getElementById('message').classList.add('hidden');
+      document.getElementById('intro').classList.remove('hidden');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && musicPlaying) stopMusic();
+    });
+  </script>
+</body>
+</html>
