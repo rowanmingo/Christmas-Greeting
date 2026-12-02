@@ -147,6 +147,9 @@
   </main>
   <footer>MADE WITH CHRISTMAS CHEER · 2026</footer>
 
+  <!-- Pastikan nama file MP3 di bawah sama persis dengan nama file di repository GitHub. -->
+  <audio id="christmasMusic" src="christmas-music.mp3" loop preload="auto"></audio>
+
   <script>
     // Falling snow: lightweight decorative flakes.
     const snow = document.getElementById('snow');
@@ -163,70 +166,60 @@
       snow.appendChild(flake);
     }
 
-    // Original short festive melody synthesized in-browser (no external audio file).
-    let audioContext = null, melodyTimer = null, noteIndex = 0;
+    // Use the uploaded MP3 file instead of the synthesized melody.
+    const music = document.getElementById('christmasMusic');
+    const musicBtn = document.getElementById('musicBtn');
     let musicPlaying = false;
-    const notes = [
-      [523.25, .28], [659.25, .28], [783.99, .42], [659.25, .28],
-      [698.46, .28], [783.99, .42], [880.00, .28], [783.99, .28],
-      [659.25, .42], [587.33, .28], [523.25, .55], [392.00, .55]
-    ];
-    function playNote(freq, duration) {
-      if (!audioContext) return;
-      const now = audioContext.currentTime;
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain); gain.connect(audioContext.destination);
-      osc.start(now); osc.stop(now + duration + 0.03);
-    }
+
     async function startMusic() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        alert('Audio is not supported in this browser. You can still enjoy the greeting!');
-        return;
+      try {
+        await music.play();
+        musicPlaying = true;
+        musicBtn.textContent = '♫ Pause music';
+        musicBtn.setAttribute('aria-pressed', 'true');
+      } catch (error) {
+        musicPlaying = false;
+        musicBtn.textContent = '♫ Play Christmas music';
+        alert('Music could not be played. Please check the MP3 file name and try again.');
       }
-      audioContext = audioContext || new AudioCtx();
-      await audioContext.resume();
-      musicPlaying = true;
-      document.getElementById('musicBtn').textContent = '♫ Pause music';
-      document.getElementById('musicBtn').setAttribute('aria-pressed', 'true');
-      playNext();
-      melodyTimer = setInterval(playNext, 420);
     }
-    function playNext() {
-      if (!musicPlaying) return;
-      const [freq, duration] = notes[noteIndex % notes.length];
-      playNote(freq, duration);
-      noteIndex++;
-    }
+
     function stopMusic() {
+      music.pause();
       musicPlaying = false;
-      if (melodyTimer) clearInterval(melodyTimer);
-      melodyTimer = null;
-      document.getElementById('musicBtn').textContent = '♫ Play Christmas music';
-      document.getElementById('musicBtn').setAttribute('aria-pressed', 'false');
+      musicBtn.textContent = '♫ Play Christmas music';
+      musicBtn.setAttribute('aria-pressed', 'false');
     }
+
     document.getElementById('openBtn').addEventListener('click', () => {
       document.getElementById('intro').classList.add('hidden');
       const message = document.getElementById('message');
       message.classList.remove('hidden');
       message.classList.add('reveal');
-      // Browsers require a user gesture before audio can start.
-      startMusic().catch(() => {});
+      // Start music after the visitor clicks the greeting button.
+      startMusic();
     });
-    document.getElementById('musicBtn').addEventListener('click', () => {
-      musicPlaying ? stopMusic() : startMusic().catch(() => {});
+
+    musicBtn.addEventListener('click', () => {
+      if (musicPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
     });
+
     document.getElementById('againBtn').addEventListener('click', () => {
       stopMusic();
       document.getElementById('message').classList.add('hidden');
       document.getElementById('intro').classList.remove('hidden');
     });
+
+    music.addEventListener('ended', () => {
+      musicPlaying = false;
+      musicBtn.textContent = '♫ Play Christmas music';
+      musicBtn.setAttribute('aria-pressed', 'false');
+    });
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && musicPlaying) stopMusic();
     });
